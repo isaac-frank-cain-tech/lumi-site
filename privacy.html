@@ -7,6 +7,15 @@
 <title>Privacy policy · Lumi</title>
 <meta name="description" content="What Lumi keeps on your phone, and the little it sends if you join the community.">
 <link rel="canonical" href="https://isaac-frank-cain-tech.github.io/lumi-site/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumi">
+<meta property="og:title" content="Privacy policy · Lumi">
+<meta property="og:description" content="What Lumi keeps on your phone, and the little it sends if you join the community.">
+<meta property="og:url" content="https://isaac-frank-cain-tech.github.io/lumi-site/privacy.html">
+<meta property="og:image" content="https://isaac-frank-cain-tech.github.io/lumi-site/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#F4F7FB">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0A1020">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%230A1020'/%3E%3Cpath d='M296 236C520 236 760 300 640 452C540 578 300 560 332 700C352 790 560 812 736 792' fill='none' stroke='%23FF7443' stroke-width='92' stroke-linecap='round'/%3E%3Ccircle cx='736' cy='792' r='78' fill='%23F4F7FB'/%3E%3C/svg%3E">
 <script>!function(d,c){try{var t=localStorage.getItem('lumi-theme');t&&(d.dataset.theme=t)}catch(e){}c.add('js');'IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&c.add('anim')}(document.documentElement,document.documentElement.classList)</script>
 <style>
@@ -124,8 +133,8 @@ details{border-block-end:1px solid var(--bd)}
 details:first-of-type{border-block-start:1px solid var(--bd)}
 summary{display:flex;justify-content:space-between;gap:16px;padding-block:18px;font:600 18px/26px var(--f);cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;font:400 24px/26px var(--f);color:var(--mu)}
-details[open] summary::after{content:"–"}
+summary::after{content:"+";content:"+"/"";flex:none;font:400 24px/26px var(--f);color:var(--mu)}
+details[open] summary::after{content:"–";content:"–"/""}
 details p{padding-block-end:20px;color:var(--mu)}
 .two{display:grid;gap:28px}
 .two li{padding-block:10px;border-block-start:1px solid var(--bd)}
@@ -300,6 +309,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 .cx{margin-block-start:36px}
 /* Phones: the track runs down the gutter with a light sway */
 @media(max-width:899.98px){.sec{--ax:11px;--bx:13px}.alt{--bx:31px}}
+@media(max-width:359.98px){:root{--s:.62}}
 
 /* ---------- 900 px and up: two columns, the track carves between them ---------- */
 @media(min-width:900px){
@@ -320,6 +330,18 @@ details p{padding-block-end:20px;color:var(--mu)}
 .ft .wrap{grid-template-columns:1fr auto;align-items:start}
 }
 @media(min-width:900px) and (min-height:900px){:root{--s:.86}}
+
+/* ---------- print: light colors, everything visible, no phone pictures ---------- */
+@media print{
+:root:root,.band.night{color-scheme:light;--bg:#FFF;--sf:#FFF;--sr:#FFF;--ss:#E9EEF4;--bd:#DCE3EC;--bs:#7A889E;--tx:#0E1A2B;--mu:#55637A;--ac:#C8340B;--as:#FDEEE8;--eg:#DCE3EC}
+.hd,.skip,.trail,.wp,.topo,.vz{display:none!important}
+.sec,.hero .sec{display:block;min-block-size:0;padding-block:20px}
+.btn{border:1px solid var(--bs);background:none;color:var(--tx)}
+.anim .rv,.anim .gw{opacity:1;transform:none;transition:none}
+.anim .ln{stroke-dashoffset:0;transition:none}
+details::details-content{content-visibility:visible;block-size:auto}
+.fg,li{break-inside:avoid}
+}
 
 .doc{max-inline-size:720px;margin-inline:auto;padding:56px 24px 96px;line-height:1.6}
 .doc h1{font-size:clamp(2.2rem,8vw,3.6rem);margin-block-end:28px}
@@ -350,7 +372,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 <h2>Who is responsible</h2>
 <p>“We” are the makers of Lumi. A contact address will be on this page before the community opens.</p>
 <h2>What stays on your phone</h2>
-<ul><li>Your GPS track, your days, your records and your settings are saved on your phone. Your track is never uploaded to us. We cannot see where you rode.</li><li>Lumi saves your location only between Start and Stop, and doesn’t use GPS at all while you pause. Before you start, the map on the Record screen shows where you are while the app is open; that position is not saved or sent to us. On iPhone, the “Always” permission is there only to keep a recording going reliably with the screen off.</li><li>There is no account, no sign-in, and no request for your name, email or phone number.</li><li>Lumi does not read your contacts, photos, calendar, health data or microphone.</li><li>If you back up your phone with Apple or Google, that backup may include Lumi’s data, your track included, under your own Apple or Google account. We have no access to it.</li></ul>
+<ul><li>Your GPS track, your days, your records, your medals and your settings are saved on your phone. Your track is never uploaded to us. We cannot see where you rode.</li><li>Lumi saves your location only between Start and Stop, and doesn’t use GPS at all while you pause. Before you start, the map on the Record screen shows where you are while the app is open; that position is not saved or sent to us. On iPhone, the “Always” permission is there only to keep a recording going reliably with the screen off.</li><li>There is no account, no sign-in, and no request for your name, email or phone number.</li><li>Lumi does not read your contacts, photos, calendar, health data or microphone.</li><li>If you back up your phone with Apple or Google, that backup may include Lumi’s data, your track included, under your own Apple or Google account. We have no access to it.</li></ul>
 <h2>What we receive if you join the community</h2>
 <p>The community is not open yet, so today we receive nothing. This is what will happen once it opens and you join.</p>
 <p>The community is off until you turn on “Share my day totals”. Before that, the app does not contact our server at all.</p>
@@ -369,7 +391,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 <h2>How long we keep it</h2>
 <ul><li>Day totals are kept for two seasons: the season you recorded them in and the one after. A season runs from 1 June to 31 May. After that they are deleted automatically. A day recorded in January 2027 is deleted after 31 May 2028.</li><li>When your last day total is deleted this way, your nickname, sport and random ID are deleted from the server with it.</li><li>If you delete your data, it is removed from the server as soon as the request reaches it.</li><li>If you stop sharing without deleting, what is already on the server stays until the two seasons end.</li></ul>
 <h2>Who else is involved</h2>
-<ul><li><strong>Hosting.</strong> The community server is not running yet. Before it opens, this page will name the company that hosts it and the country it is in.</li><li><strong>The map</strong> is the same on iPhone and Android. It is drawn inside the app by MapLibre, which is open-source software. The map data comes from three services: OpenFreeMap for the map and its names, also on the satellite view; Amazon Web Services for the elevation behind the hill shading; and EOX for the satellite images. As with any online map, these services can see your IP address and which area is being loaded. That is often the area where you are riding or rode. We do not send them your track.</li><li><strong>The place name</strong> on a day comes from your phone’s own location service, usually run by Apple on iPhone and Google on Android. Lumi sends it a single point rounded to about one kilometer, never the track. It usually asks once per day, and may ask again if there was no answer or if you continue a day later.</li><li><strong>The app stores.</strong> Apple and Google give every developer overall figures, such as download counts, and crash reports from people who chose to share diagnostics in their phone’s settings. Lumi adds nothing to that.</li><li><strong>Files you export or share</strong> (GPX, share card) go wherever you send them. A GPX file contains your exact track.</li></ul>
+<ul><li><strong>Hosting.</strong> The community server is not running yet. Before it opens, this page will name the company that hosts it and the country it is in.</li><li><strong>The map</strong> is the same on iPhone and Android. It is drawn inside the app by MapLibre, which is open-source software. The map data comes from three services: OpenFreeMap for the map and its names, also on the satellite view; Amazon Web Services for the elevation behind the hill shading; and EOX for the satellite images. As with any online map, these services can see your IP address and which area is being loaded. That is often the area where you are riding or rode. We do not send them your track.</li><li><strong>The place name</strong> on a day comes from your phone’s own location service, usually run by Apple on iPhone and Google on Android. Lumi sends it a single point rounded to about one kilometer, never the track. It usually asks once per day, and may ask again if there was no answer or if you continue a day later.</li><li><strong>The Lumi website</strong> and the Android file you download from it are hosted by GitHub, which can see your IP address. We set no cookies there and run no analytics. If you switch between light and dark, your browser remembers that choice.</li><li><strong>The app stores.</strong> Apple and Google give every developer overall figures, such as download counts, and crash reports from people who chose to share diagnostics in their phone’s settings. Lumi adds nothing to that.</li><li><strong>Files you export or share</strong> (GPX, share card) go wherever you send them. A GPX file contains your exact track.</li></ul>
 <p>We have added no tracking, advertising, analytics or crash-reporting services to Lumi. Apart from the services above, we share your data with no one else. If a court or authority lawfully required it, the only thing we could hand over is the community data listed above.</p>
 <h2>Your rights</h2>
 <p>Under the GDPR you can ask us to:</p>

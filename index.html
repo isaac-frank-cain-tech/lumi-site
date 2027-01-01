@@ -11,7 +11,16 @@
 <meta property="og:description" content="Your day on the mountain, in numbers. Track, speed, distance, vertical and every run.">
 <meta property="og:url" content="https://isaac-frank-cain-tech.github.io/lumi-site/">
 <meta property="og:image" content="https://isaac-frank-cain-tech.github.io/lumi-site/share.png">
+<meta property="og:site_name" content="Lumi">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Lumi website: “Your day on the mountain, in numbers”, beside a phone recording a day on a piste map.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#F4F7FB">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0A1020">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lumi","description":"Records your day on the mountain: your track on a map, with speed, distance, vertical and every run.","url":"https://isaac-frank-cain-tech.github.io/lumi-site/","image":"https://isaac-frank-cain-tech.github.io/lumi-site/share.png","applicationCategory":"SportsApplication","operatingSystem":"Android","softwareVersion":"1.0.0","fileSize":"49 MB","downloadUrl":"https://github.com/isaac-frank-cain-tech/lumi-site/releases/latest/download/lumi.apk","inLanguage":["en","fr","de","it","es","pt","nl","ru","pl","cs","ja","zh-Hans","he"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <meta name="description" data-i18n-attr="content:meta.description" content="Lumi records your day on the mountain. Your track on a map, with speed, distance, vertical and every run. Free, no account, no ads.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%230A1020'/%3E%3Cpath d='M296 236C520 236 760 300 640 452C540 578 300 560 332 700C352 790 560 812 736 792' fill='none' stroke='%23FF7443' stroke-width='92' stroke-linecap='round'/%3E%3Ccircle cx='736' cy='792' r='78' fill='%23F4F7FB'/%3E%3C/svg%3E">
 <script>!function(d,c){try{var t=localStorage.getItem('lumi-theme');t&&(d.dataset.theme=t)}catch(e){}c.add('js');'IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&c.add('anim')}(document.documentElement,document.documentElement.classList)</script>
@@ -129,8 +138,8 @@ details{border-block-end:1px solid var(--bd)}
 details:first-of-type{border-block-start:1px solid var(--bd)}
 summary{display:flex;justify-content:space-between;gap:16px;padding-block:18px;font:600 18px/26px var(--f);cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;font:400 24px/26px var(--f);color:var(--mu)}
-details[open] summary::after{content:"–"}
+summary::after{content:"+";content:"+"/"";flex:none;font:400 24px/26px var(--f);color:var(--mu)}
+details[open] summary::after{content:"–";content:"–"/""}
 details p{padding-block-end:20px;color:var(--mu)}
 .two{display:grid;gap:28px}
 .two li{padding-block:10px;border-block-start:1px solid var(--bd)}
@@ -305,6 +314,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 .cx{margin-block-start:36px}
 /* Phones: the track runs down the gutter with a light sway */
 @media(max-width:899.98px){.sec{--ax:11px;--bx:13px}.alt{--bx:31px}}
+@media(max-width:359.98px){:root{--s:.62}}
 
 /* ---------- 900 px and up: two columns, the track carves between them ---------- */
 @media(min-width:900px){
@@ -325,10 +335,22 @@ details p{padding-block-end:20px;color:var(--mu)}
 .ft .wrap{grid-template-columns:1fr auto;align-items:start}
 }
 @media(min-width:900px) and (min-height:900px){:root{--s:.86}}
+
+/* ---------- print: light colors, everything visible, no phone pictures ---------- */
+@media print{
+:root:root,.band.night{color-scheme:light;--bg:#FFF;--sf:#FFF;--sr:#FFF;--ss:#E9EEF4;--bd:#DCE3EC;--bs:#7A889E;--tx:#0E1A2B;--mu:#55637A;--ac:#C8340B;--as:#FDEEE8;--eg:#DCE3EC}
+.hd,.skip,.trail,.wp,.topo,.vz{display:none!important}
+.sec,.hero .sec{display:block;min-block-size:0;padding-block:20px}
+.btn{border:1px solid var(--bs);background:none;color:var(--tx)}
+.anim .rv,.anim .gw{opacity:1;transform:none;transition:none}
+.anim .ln{stroke-dashoffset:0;transition:none}
+details::details-content{content-visibility:visible;block-size:auto}
+.fg,li{break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#record" data-i18n="nav.skip">Skip to content</a>
+<a class="skip" href="#top" data-i18n="nav.skip">Skip to content</a>
 
 <!-- Shared art: brand mark (design/brand/app-icon.svg), status icons, lucide icons, piste map and track from mocks/01 -->
 <svg class="def" aria-hidden="true" focusable="false"><defs>
@@ -460,7 +482,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 <p class="lead" data-i18n="record.body">Tap Start, put your phone in your pocket, and ride. Your track draws itself on the map.</p>
 <ul class="pts rv">
 <li><b data-i18n="record.p1t">Keeps recording with the screen off</b><span data-i18n="record.p1b">Your phone spends the day in your pocket. Lumi saves your location only between Start and Stop.</span></li>
-<li><b data-i18n="record.p2t">Works without a mobile signal</b><span data-i18n="record.p2b">Only the map background needs one. Your track and your numbers don’t.</span></li>
+<li><b data-i18n="record.p2t">Works without a mobile signal</b><span data-i18n="record.p2b">The map background and place names need one. Your track and your numbers don’t.</span></li>
 <li><b data-i18n="record.p3t">Pause, resume, or continue later</b><span data-i18n="record.p3b">Stop for lunch and pick the same day up again.</span></li>
 <li><b data-i18n="record.p4t">Start with a full charge</b><span data-i18n="record.p4b">A full day of GPS uses a lot of battery. Keep the phone in an inside pocket. Cold drains batteries fast.</span></li>
 </ul>
@@ -543,7 +565,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 <!-- mocks/03: Stats, personal records -->
 <figure class="fg ui rv" style="max-inline-size:400px"><b class="t18" data-i18n="app.records.title">Personal records</b>
 <div class="g2 r">
-<div class="tile"><span class="lbl"><svg class="ic s16" aria-hidden="true"><use href="#i-gau"/></svg><span data-i18n="app.records.fastest">Fastest ever</span></span><span class="ltr"><b class="nl">88.2</b><i class="u">km/h</i></span><span class="u" data-i18n="app.records.setOn">Set on 19 Dec 2026</span></div>
+<div class="tile"><span class="lbl"><svg class="ic s16" aria-hidden="true"><use href="#i-gau"/></svg><span data-i18n="app.records.fastest">Fastest ever</span></span><span class="ltr"><b class="nl">71.4</b><i class="u">km/h</i></span><span class="u" data-i18n="app.records.setOn">Set on 19 Dec 2026</span></div>
 <div class="tile"><span class="lbl"><svg class="ic s16" aria-hidden="true"><use href="#i-td"/></svg><span data-i18n="app.records.biggestVertical">Most vertical in a day</span></span><span class="ltr"><b class="nl">8,940</b><i class="u">m</i></span><span class="u" data-i18n="app.records.setOn">Set on 21 Feb 2026</span></div>
 <div class="tile"><span class="lbl"><svg class="ic s16" aria-hidden="true"><use href="#i-rte"/></svg><span data-i18n="app.records.longestDistance">Longest distance in a day</span></span><span class="ltr"><b class="nl">44.8</b><i class="u">km</i></span><span class="u" data-i18n="app.records.setOn">Set on 22 Feb 2025</span></div>
 <div class="tile"><span class="lbl"><svg class="ic s16" aria-hidden="true"><use href="#i-flg"/></svg><span data-i18n="app.records.mostRuns">Most runs in a day</span></span><span class="ltr"><b class="nl">22</b></span><span class="u" data-i18n="app.records.setOn">Set on 21 Feb 2026</span></div>
@@ -551,7 +573,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 <ul class="pts rv">
 <li><b data-i18n="history.p1t">Share a card of your day</b><span data-i18n="history.p1b">Your numbers and the line of your track, with no map behind it. You can hide the place name.</span></li>
 <li><b data-i18n="history.p2t">Export a GPX file</b><span data-i18n="history.p2b">It holds your full track and opens in other map and sport apps. It shows exactly where you rode, so share it only with people you trust.</span></li>
-<li><b data-i18n="history.p3t">Metric or imperial, light or dark</b><span data-i18n="history.p3b">Lumi picks the units from your phone’s region. You can switch any time.</span></li>
+<li><b data-i18n="history.p3t">Metric or imperial, light or dark</b><span data-i18n="history.p3b">Lumi follows your phone’s measurement setting. You can switch any time.</span></li>
 </ul>
 </div>
 <div class="vz">
@@ -563,15 +585,15 @@ details p{padding-block-end:20px;color:var(--mu)}
 <div class="pd">
 <div class="row mh"><b class="t18">March 2026</b><span class="u">4 days · 101.9 km</span></div>
 <div class="crd ls">
-<div class="dr"><span class="db"><b>13</b>Fri</span><span class="dm"><span class="pl"><svg class="ic s14"><use href="#i-pin"/></svg>Niseko Annupuri</span><span class="ltr dn">78.6<i class="u">km/h</i><s>·</s>31.4<i class="u">km</i></span></span><svg class="spk" viewBox="0 0 64 24"><polyline points="0 16 6 9 12 12 17 5 23 8 29 14 35 18 41 7 47 4 52 9 58 6 64 12"/></svg><svg class="ic s20 cv"><use href="#i-cr"/></svg></div>
-<div class="dr"><span class="db"><b>12</b>Thu</span><span class="dm"><span class="pl"><svg class="ic s14"><use href="#i-pin"/></svg>Niseko Hirafu</span><span class="ltr dn">71.2<i class="u">km/h</i><s>·</s>27.8<i class="u">km</i></span></span><svg class="spk" viewBox="0 0 64 24"><polyline points="0 17 6 11 12 14 17 8 23 10 29 15 35 19 41 9 47 7 52 11 58 8 64 14"/></svg><svg class="ic s20 cv"><use href="#i-cr"/></svg></div>
+<div class="dr"><span class="db"><b>13</b>Fri</span><span class="dm"><span class="pl"><svg class="ic s14"><use href="#i-pin"/></svg>Niseko Annupuri</span><span class="ltr dn">68.6<i class="u">km/h</i><s>·</s>31.4<i class="u">km</i></span></span><svg class="spk" viewBox="0 0 64 24"><polyline points="0 16 6 9 12 12 17 5 23 8 29 14 35 18 41 7 47 4 52 9 58 6 64 12"/></svg><svg class="ic s20 cv"><use href="#i-cr"/></svg></div>
+<div class="dr"><span class="db"><b>12</b>Thu</span><span class="dm"><span class="pl"><svg class="ic s14"><use href="#i-pin"/></svg>Niseko Hirafu</span><span class="ltr dn">66.2<i class="u">km/h</i><s>·</s>27.8<i class="u">km</i></span></span><svg class="spk" viewBox="0 0 64 24"><polyline points="0 17 6 11 12 14 17 8 23 10 29 15 35 19 41 9 47 7 52 11 58 8 64 14"/></svg><svg class="ic s20 cv"><use href="#i-cr"/></svg></div>
 <div class="dr"><span class="db"><b>10</b>Tue</span><span class="dm"><span class="pl"><svg class="ic s14"><use href="#i-pin"/></svg>Rusutsu</span><span class="ltr dn">66.9<i class="u">km/h</i><s>·</s>24.1<i class="u">km</i></span></span><svg class="spk" viewBox="0 0 64 24"><polyline points="0 18 6 12 12 9 17 13 23 8 29 16 35 19 41 11 47 8 52 12 58 10 64 15"/></svg><svg class="ic s20 cv"><use href="#i-cr"/></svg></div>
 <div class="dr"><span class="db"><b>9</b>Mon</span><span class="dm"><span class="pl"><svg class="ic s14"><use href="#i-pin"/></svg>Kiroro</span><span class="ltr dn">59.3<i class="u">km/h</i><s>·</s>18.6<i class="u">km</i></span></span><span class="spk"></span><svg class="ic s20 cv"><use href="#i-cr"/></svg></div>
 </div>
 <div class="row mh"><b class="t18">February 2026</b><span class="u">5 days · 145.4 km</span></div>
 <div class="crd ls">
-<div class="dr"><span class="db"><b>21</b>Sat</span><span class="dm"><span class="pl"><svg class="ic s14"><use href="#i-pin"/></svg>Verbier</span><span class="ltr dn">84.7<i class="u">km/h</i><s>·</s>38.2<i class="u">km</i></span></span><svg class="spk" viewBox="0 0 64 24"><polyline points="0 14 6 6 12 9 17 3 23 7 29 13 35 17 41 5 47 3 52 6 58 4 64 10"/></svg><svg class="ic s20 cv"><use href="#i-cr"/></svg></div>
-<div class="dr"><span class="db"><b>20</b>Fri</span><span class="dm"><span class="pl"><svg class="ic s14"><use href="#i-pin"/></svg>Verbier</span><span class="ltr dn">80.3<i class="u">km/h</i><s>·</s>35.6<i class="u">km</i></span></span><svg class="spk" viewBox="0 0 64 24"><polyline points="0 15 6 8 12 10 17 5 23 9 29 14 35 18 41 6 47 5 52 8 58 7 64 12"/></svg><svg class="ic s20 cv"><use href="#i-cr"/></svg></div>
+<div class="dr"><span class="db"><b>21</b>Sat</span><span class="dm"><span class="pl"><svg class="ic s14"><use href="#i-pin"/></svg>Verbier</span><span class="ltr dn">70.7<i class="u">km/h</i><s>·</s>38.2<i class="u">km</i></span></span><svg class="spk" viewBox="0 0 64 24"><polyline points="0 14 6 6 12 9 17 3 23 7 29 13 35 17 41 5 47 3 52 6 58 4 64 10"/></svg><svg class="ic s20 cv"><use href="#i-cr"/></svg></div>
+<div class="dr"><span class="db"><b>20</b>Fri</span><span class="dm"><span class="pl"><svg class="ic s14"><use href="#i-pin"/></svg>Verbier</span><span class="ltr dn">69.3<i class="u">km/h</i><s>·</s>35.6<i class="u">km</i></span></span><svg class="spk" viewBox="0 0 64 24"><polyline points="0 15 6 8 12 10 17 5 23 9 29 14 35 18 41 6 47 5 52 8 58 7 64 12"/></svg><svg class="ic s20 cv"><use href="#i-cr"/></svg></div>
 <div class="dr"><span class="db"><b>19</b>Thu</span><span class="dm"><span class="ltr dn">62.8<i class="u">km/h</i><s>·</s>16.4<i class="u">km</i></span></span><svg class="spk" viewBox="0 0 64 24"><polyline points="0 18 6 13 12 15 17 11 23 14 29 17 35 20 41 12 47 10 52 14 58 12 64 16"/></svg><svg class="ic s20 cv"><use href="#i-cr"/></svg></div>
 </div>
 </div></div>
@@ -586,7 +608,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 <p class="ey"><span class="bdg" data-i18n="app.comingSoon.title">Coming soon</span></p>
 <h2 data-i18n="compare.title">Compare, if you want</h2>
 <p class="lead" data-i18n="compare.body">Join the community to see where you stand among other riders. Or keep your days to yourself. Your call.</p>
-<p data-i18n="compare.honest">The community side isn’t open yet. It opens by itself once enough riders have joined, and we don’t have a date to give you. Until then the tab says “Coming soon”, and your days stay safe on this phone.</p>
+<p data-i18n="compare.honest">The community side isn’t open yet. It opens once enough days have been shared, and we don’t have a date to give you. Until then the tab says “Coming soon”, and your days stay safe on your phone.</p>
 <!-- mocks/01 slide 3: compare card. Bands only, no rider count -->
 <figure class="fg ui rv"><div class="crd">
 <div class="row"><span class="lbl"><svg class="ic s16" aria-hidden="true"><use href="#i-gau"/></svg><span data-i18n="app.summary.stats.topSpeed">Top speed</span></span><span class="bdg" data-i18n="app.community.compare.topQuarter">Top quarter</span></div>
@@ -615,9 +637,9 @@ details p{padding-block-end:20px;color:var(--mu)}
 
 <section class="band night" id="privacy"><div class="wrap sec mid">
 <div class="tx">
-<h2 data-i18n="privacy.title">Your track stays on this phone.</h2>
+<h2 data-i18n="privacy.title">Your track stays on your phone</h2>
 <p class="lead" data-i18n="privacy.body">Lumi has no account, no ads and no analytics. Nothing is sent to us unless you join the community, and then only a handful of numbers per day, under a nickname you choose.</p>
-<p class="mu" data-i18n="privacy.worth">Two things worth knowing. The map comes from OpenFreeMap, Amazon and EOX, and as with any online map, they can see your IP address and which area of the map is being loaded. And a GPX file you export goes wherever you send it.</p>
+<p class="mu" data-i18n="privacy.worth">Three things worth knowing. The map comes from OpenFreeMap, Amazon and EOX, and as with any online map, they can see your IP address and which area of the map is being loaded. The place name on a day comes from your phone’s own location service, which gets a single point rounded to about one kilometer. And a GPX file you export goes wherever you send it.</p>
 <p><a href="privacy.html" data-i18n="privacy.link">Read the privacy policy</a></p>
 </div>
 <div class="cx two">
@@ -634,7 +656,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 <ul>
 <li data-i18n="app.community.optIn.sendsTotals">Your totals for each day, with the date: top speed, average speed, distance, vertical, moving time and runs</li>
 <li data-i18n="app.community.optIn.sendsNickname">Your nickname and your sport</li>
-<li data-i18n="app.community.optIn.sendsId">A random ID for this phone. It isn’t linked to your name, email or number</li>
+<li data-i18n="app.community.optIn.sendsId">A random ID made by the app. It isn’t linked to your name, email or number</li>
 </ul>
 <div class="tog ui" style="margin-block:18px 10px"><span data-i18n="app.community.optIn.switchLabel">Share my day totals</span><span class="sw" role="img" aria-label="Off" data-i18n-attr="aria-label:privacy.off"></span></div>
 <p class="sm2" data-i18n="privacy.footnote">Off until you turn it on. Leave any time. “Delete my data” in Settings also removes what’s on the server.</p>
@@ -666,7 +688,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 <details><summary data-i18n="faq.q4">Does it keep recording with the screen off?</summary><p data-i18n="faq.a4">Yes. Press Start, lock your phone and put it away. On Android, “While using the app” is all the location access Lumi needs, and a “Recording your day” notice shows that it’s running. Lumi saves your location only between Start and Stop.</p></details>
 <details><summary data-i18n="faq.q5">What happens in gondolas and tunnels?</summary><p data-i18n="faq.a5">The signal gets weak or disappears. Lumi leaves out positions that are too imprecise and keeps recording. A gap longer than a minute shows as a dashed line and adds nothing to your distance or vertical. One thing to know: if you ride a lift down, Lumi counts it as a run.</p></details>
 <details><summary data-i18n="faq.q6">Can I use miles and feet?</summary><p data-i18n="faq.a6">Yes. Go to Settings, then Units, and choose Imperial. Everything switches at once.</p></details>
-<details><summary data-i18n="faq.q7">How do I delete my data?</summary><p data-i18n="faq.a7">Go to Settings, then Delete my data. It removes every day from this phone. If you joined the community, your day totals and nickname are removed from the server too. It can’t be undone.</p></details>
+<details><summary data-i18n="faq.q7">How do I delete my data?</summary><p data-i18n="faq.a7">Go to Settings, then Delete my data, then Delete everything. It removes every day from your phone. If you joined the community, your day totals and nickname are removed from the server too. It can’t be undone.</p></details>
 </div>
 <i class="wp" data-v="42" aria-hidden="true"></i><i class="wp b" data-v="54" aria-hidden="true"></i>
 </div></section>
@@ -710,7 +732,7 @@ var D=document,R=D.documentElement,A=R.classList.contains('anim'),$=function(i){
 /* theme toggle */
 var T=$('tg'),mq=window.matchMedia?matchMedia('(prefers-color-scheme:dark)'):{matches:false};
 function dark(){var t=R.getAttribute('data-theme');return t?t==='dark':mq.matches}
-function sync(){T.setAttribute('aria-pressed',dark()?'true':'false')}
+function sync(){var k=dark();T.setAttribute('aria-pressed',k?'true':'false');[].forEach.call(D.querySelectorAll('meta[name=theme-color]'),function(m){m.content=k?'#0A1020':'#F4F7FB'})}
 if(T){
 T.addEventListener('click',function(){var t=dark()?'light':'dark';R.setAttribute('data-theme',t);try{localStorage.setItem('lumi-theme',t)}catch(e){}sync()});
 if(mq.addEventListener)mq.addEventListener('change',sync);

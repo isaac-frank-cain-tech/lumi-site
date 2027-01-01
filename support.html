@@ -7,6 +7,15 @@
 <title>Help and support · Lumi</title>
 <meta name="description" content="Answers about recording, battery, maps, units and your data in Lumi.">
 <link rel="canonical" href="https://isaac-frank-cain-tech.github.io/lumi-site/support.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumi">
+<meta property="og:title" content="Help and support · Lumi">
+<meta property="og:description" content="Answers about recording, battery, maps, units and your data in Lumi.">
+<meta property="og:url" content="https://isaac-frank-cain-tech.github.io/lumi-site/support.html">
+<meta property="og:image" content="https://isaac-frank-cain-tech.github.io/lumi-site/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#F4F7FB">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0A1020">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%230A1020'/%3E%3Cpath d='M296 236C520 236 760 300 640 452C540 578 300 560 332 700C352 790 560 812 736 792' fill='none' stroke='%23FF7443' stroke-width='92' stroke-linecap='round'/%3E%3Ccircle cx='736' cy='792' r='78' fill='%23F4F7FB'/%3E%3C/svg%3E">
 <script>!function(d,c){try{var t=localStorage.getItem('lumi-theme');t&&(d.dataset.theme=t)}catch(e){}c.add('js');'IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&c.add('anim')}(document.documentElement,document.documentElement.classList)</script>
 <style>
@@ -124,8 +133,8 @@ details{border-block-end:1px solid var(--bd)}
 details:first-of-type{border-block-start:1px solid var(--bd)}
 summary{display:flex;justify-content:space-between;gap:16px;padding-block:18px;font:600 18px/26px var(--f);cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;font:400 24px/26px var(--f);color:var(--mu)}
-details[open] summary::after{content:"–"}
+summary::after{content:"+";content:"+"/"";flex:none;font:400 24px/26px var(--f);color:var(--mu)}
+details[open] summary::after{content:"–";content:"–"/""}
 details p{padding-block-end:20px;color:var(--mu)}
 .two{display:grid;gap:28px}
 .two li{padding-block:10px;border-block-start:1px solid var(--bd)}
@@ -300,6 +309,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 .cx{margin-block-start:36px}
 /* Phones: the track runs down the gutter with a light sway */
 @media(max-width:899.98px){.sec{--ax:11px;--bx:13px}.alt{--bx:31px}}
+@media(max-width:359.98px){:root{--s:.62}}
 
 /* ---------- 900 px and up: two columns, the track carves between them ---------- */
 @media(min-width:900px){
@@ -320,6 +330,18 @@ details p{padding-block-end:20px;color:var(--mu)}
 .ft .wrap{grid-template-columns:1fr auto;align-items:start}
 }
 @media(min-width:900px) and (min-height:900px){:root{--s:.86}}
+
+/* ---------- print: light colors, everything visible, no phone pictures ---------- */
+@media print{
+:root:root,.band.night{color-scheme:light;--bg:#FFF;--sf:#FFF;--sr:#FFF;--ss:#E9EEF4;--bd:#DCE3EC;--bs:#7A889E;--tx:#0E1A2B;--mu:#55637A;--ac:#C8340B;--as:#FDEEE8;--eg:#DCE3EC}
+.hd,.skip,.trail,.wp,.topo,.vz{display:none!important}
+.sec,.hero .sec{display:block;min-block-size:0;padding-block:20px}
+.btn{border:1px solid var(--bs);background:none;color:var(--tx)}
+.anim .rv,.anim .gw{opacity:1;transform:none;transition:none}
+.anim .ln{stroke-dashoffset:0;transition:none}
+details::details-content{content-visibility:visible;block-size:auto}
+.fg,li{break-inside:avoid}
+}
 
 .doc{max-inline-size:720px;margin-inline:auto;padding:56px 24px 96px;line-height:1.6}
 .doc h1{font-size:clamp(2.2rem,8vw,3.6rem);margin-block-end:28px}
@@ -373,7 +395,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 <h2>How do I export a GPX file?</h2>
 <ol><li>Open the day, from History or right after you finish.</li><li>Tap Export GPX.</li><li>Choose where it goes: save it to your files or send it to another app.</li></ol>
 <p>The file is named <code>lumi-</code> plus the date, for example <code>lumi-2027-01-02.gpx</code>. It is standard GPX 1.1, a format many map and sport apps can open. Making the file works offline.</p>
-<p>A GPX file shows exactly where you rode, and when. Share it only with people you trust. To share just your numbers, use Share your day: the card carries no map, and you can hide the place name.</p>
+<p>A GPX file shows exactly where you rode, and when. Share it only with people you trust. To share your numbers, use Share your day. The card shows the line of your track with no map behind it, and you can hide the place name.</p>
 <p>Lumi exports GPX files. It doesn’t import them.</p>
 <h2>How do I delete my data?</h2>
 <p><strong>One day.</strong> Open the day and tap Delete this day, or swipe the day in History. It’s removed from this phone. If that day’s totals were already shared with the community, they stay on the server until you delete your data as described below.</p>
