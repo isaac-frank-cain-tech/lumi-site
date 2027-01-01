@@ -104,7 +104,10 @@ h3{font:600 18px/24px var(--f);letter-spacing:-.01em}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-block-start:28px}
 .meta{font:500 14px/22px var(--f);color:var(--mu)}
 .stores{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:22px}
-.stores li{display:flex;flex-direction:column;padding:8px 16px;border:1.5px dashed var(--bs);border-radius:12px;color:var(--mu);font:600 15px/20px var(--f);cursor:default}
+.stores li{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 14px;padding-inline:14px 18px;border:1.5px dashed var(--bs);border-radius:12px;color:var(--mu);font:600 15px/20px var(--f);cursor:default}
+.stores li>svg{flex:none;inline-size:26px;block-size:26px;color:var(--tx)}
+.stores li>span{display:flex;flex-direction:column}
+.stores b{font-weight:600}
 .stores small{font:500 12px/16px var(--f)}
 .facts{font:600 15px/22px var(--f)}
 
@@ -341,7 +344,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 </div></header>
 <main class="doc">
 <h1>Lumi help</h1>
-<p>Short answers to the questions riders ask most. If yours isn’t here, write to <a href="mailto:isaac@cain-technologies.com">isaac@cain-technologies.com</a>.</p>
+<p>Short answers to the questions riders ask most.</p>
 <h2>How much battery does Lumi use?</h2>
 <p>Recording a full day of GPS is real work for a phone. While you record, Lumi asks for a position about once a second. How much battery that takes depends on your phone, its age and the cold.</p>
 <p>What helps:</p>
@@ -377,7 +380,7 @@ details p{padding-block-end:20px;color:var(--mu)}
 <p><strong>Everything.</strong> Go to Settings → Delete my data → Delete everything. This removes every day and your nickname from this phone. If you joined the community, your day totals and nickname are removed from the server too. It can’t be undone. Your theme, language, units and sport stay as they are.</p>
 <p><strong>Only what’s on the server.</strong> Go to Settings → Delete my data → Delete from the server. Or, when you turn off Share my day totals, choose Stop and delete from the server. Your days stay on this phone.</p>
 <p>Good to know:</p>
-<ul><li>If you’re offline, the phone part happens at once. The server part finishes the next time you open Lumi with a connection. Lumi shows that it’s pending.</li><li>Finish your day first. Delete is switched off while a recording is running.</li><li>Uninstalling Lumi removes what’s on your phone but not what’s on the server. Use Delete my data before you uninstall, and wait until nothing is pending.</li><li>A phone backup made earlier with Apple or Google may still hold your Lumi days. You manage those backups in your Apple or Google account.</li><li>No phone any more? Write to <a href="mailto:isaac@cain-technologies.com">isaac@cain-technologies.com</a> with your nickname and the date and numbers of one or two days you shared. Nicknames aren’t unique, so we may ask for more to find the right entry.</li><li>Shared day totals are deleted by themselves after two seasons: the one you recorded them in and the one after.</li></ul>
+<ul><li>If you’re offline, the phone part happens at once. The server part finishes the next time you open Lumi with a connection. Lumi shows that it’s pending.</li><li>Finish your day first. Delete is switched off while a recording is running.</li><li>Uninstalling Lumi removes what’s on your phone but not what’s on the server. Use Delete my data before you uninstall, and wait until nothing is pending.</li><li>A phone backup made earlier with Apple or Google may still hold your Lumi days. You manage those backups in your Apple or Google account.</li><li>Shared day totals are deleted by themselves after two seasons: the one you recorded them in and the one after.</li></ul>
 <h2>How does compare work?</h2>
 <p>Compare is optional and off until you turn it on. To join, open the Community tab, turn on Share my day totals, and pick a nickname.</p>
 <p><strong>What’s sent, for each day that counts:</strong> top speed, average speed, distance, vertical, moving time and runs, with the date, your sport, your nickname and a random ID made by the app. Days from this season already on your phone are included. The random ID is also sent when the app loads your comparison.</p>
@@ -391,8 +394,6 @@ details p{padding-block-end:20px;color:var(--mu)}
 <p>Comparing only means something with enough shared days. The community opens once enough have come in. Until then the tab says “Coming soon”. You’ll also see it when your phone is offline or can’t reach the community.</p>
 <p>There’s nothing you need to do. Your days are safe on this phone. If you’ve turned on sharing, your day totals wait and go out the next time you open Lumi with a connection, and they count as soon as the community opens.</p>
 <p>We don’t have a date to give you.</p>
-<h2>Still stuck?</h2>
-<p>Write to <a href="mailto:isaac@cain-technologies.com">isaac@cain-technologies.com</a>. Tell us your phone model and the app version (Settings → About). We’ll never ask for your track.</p>
 </main>
 <footer class="ft"><div class="wrap">
 <div>
@@ -403,7 +404,6 @@ details p{padding-block-end:20px;color:var(--mu)}
 <ul>
 <li><a href="privacy.html" data-i18n="footer.privacy">Privacy policy</a></li>
 <li><a href="support.html" data-i18n="footer.support">Help and support</a></li>
-<li><a href="mailto:isaac@cain-technologies.com">isaac@cain-technologies.com</a></li>
 </ul>
 </div></footer>
 </body>
